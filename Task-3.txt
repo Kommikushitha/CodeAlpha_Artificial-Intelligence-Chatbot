@@ -1,0 +1,71 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.HashMap;
+
+public class AIChatbot extends JFrame {
+    private JTextArea chatArea;
+    private JTextField inputField;
+    private JButton sendButton;
+    private HashMap<String, String> responses;
+
+    public AIChatbot() {
+        setTitle("AI Chatbot");
+        setSize(500, 500);
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setLayout(new BorderLayout());
+
+        chatArea = new JTextArea();
+        chatArea.setEditable(false);
+        add(new JScrollPane(chatArea), BorderLayout.CENTER);
+
+        JPanel inputPanel = new JPanel(new BorderLayout());
+        inputField = new JTextField();
+        sendButton = new JButton("Send");
+
+        inputPanel.add(inputField, BorderLayout.CENTER);
+        inputPanel.add(sendButton, BorderLayout.EAST);
+        add(inputPanel, BorderLayout.SOUTH);
+
+        initializeResponses();
+
+        sendButton.addActionListener(e -> processInput());
+        inputField.addActionListener(e -> processInput());
+    }
+
+    private void initializeResponses() {
+        responses = new HashMap<>();
+        responses.put("hi", "Hello! How can I assist you?");
+        responses.put("hello", "Hi there! What can I do for you?");
+        responses.put("how are you", "I'm just a bot, but I'm doing great! 😊");
+        responses.put("what is your name", "I'm your friendly Java chatbot.");
+        responses.put("bye", "Goodbye! Have a nice day!");
+        responses.put("what is ai", "AI stands for Artificial Intelligence. It's the simulation of human intelligence in machines.");
+        responses.put("what is java", "Java is a high-level, object-oriented programming language developed by Sun Microsystems.");
+        responses.put("thank you", "You're welcome!");
+    }
+
+    private void processInput() {
+        String input = inputField.getText().toLowerCase().trim();
+        chatArea.append("You: " + input + "\n");
+
+        String response = "Sorry, I didn't understand that.";
+
+        for (String key : responses.keySet()) {
+            if (input.contains(key)) {
+                response = responses.get(key);
+                break;
+            }
+        }
+
+        chatArea.append("Bot: " + response + "\n\n");
+        inputField.setText("");
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            AIChatbot chatbot = new AIChatbot();
+            chatbot.setVisible(true);
+        });
+    }
+}
